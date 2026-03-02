@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fuck Ass Talent Tree</title>
+
+<style>
+
+body{
+background:#1e1e26;
+font-family:Arial;
+color:white;
+text-align:center;
+}
+
+.tree{
+position:relative;
+width:1400px;
+height:1100px;
+margin:auto;
+}
+
+/* TALENT NODES */
+
+.node{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:60px;
+border:5px solid #c8a44a;
+background:radial-gradient(circle,#2b2b38 40%, #1b1b22 100%);
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 8px #000 inset;
+}
+
+.node img{
+width:58px;
+height:58px;
+border-radius:6px;
+}
+
+/* BUFF NODES */
+
+.buff{
+width:80px;
+height:80px;
+border-radius:40px;
+border:4px solid #c8a44a;
+}
+
+.buff img{
+width:40px;
+height:40px;
+}
+
+.node:hover{
+transform:scale(1.05);
+}
+
+/* STATES */
+
+.locked{
+opacity:.35;
+filter:grayscale(60%);
+cursor:not-allowed;
+}
+
+.available{
+border-color:#66aaff;
+}
+
+.unlocked{
+border-color:#ffd166;
+box-shadow:
+0 0 25px #66ffcc,
+0 0 8px #000 inset;
+}
+
+/* TOOLTIP */
+
+.tooltip{
+position:absolute;
+background:black;
+padding:12px;
+border-radius:6px;
+display:none;
+width:280px;
+text-align:left;
+line-height:1.4;
+}
+
+/* DIVIDERS */
+
+.divider{
+position:absolute;
+left:0;
+width:100%;
+height:3px;
+background:#444;
+opacity:.3;
+transition:.3s;
+}
+
+.divider.active{
+background:#66ffcc;
+box-shadow:0 0 20px #66ffcc;
+opacity:1;
+}
+
+.title{
+font-weight:bold;
+color:#ffd166;
+margin-bottom:6px;
+}
+
+.desc{
+color:#ddd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Fuck Ass Talent Tree</h1>
+
+<div class="tree">
+
+<div id="d1" class="divider" style="top:200px"></div>
+<div id="d2" class="divider" style="top:400px"></div>
+<div id="d3" class="divider" style="top:650px"></div>
+
+
+<!-- ROW 1 -->
+
+<div id="zero" class="node available"
+style="left:150px;top:40px;"
+onclick="starter('zero')"
+onmouseover="tip(event,'X-45 Heartbreaker','Authenticity replaces performance.<br>Critical comfort chance increased.')"
+onmouseout="hideTip()">
+<img src="SummonSuccubus.png">
+</div>
+
+
+<div id="newgame" class="node available"
+style="left:600px;top:40px;"
+onclick="starter('newgame')"
+onmouseover='tip(event,"Time Flies When You&#39;re Having Fun!","Previous playthrough bonuses retained.")'
+onmouseout="hideTip()">
+<img src="AstralRecalGroup.png">
+</div>
+
+
+<div id="save" class="node available"
+style="left:1050px;top:40px;"
+onclick="starter('save')"
+onmouseover="tip(event,'Patch Notes','Long-term memory improves stability.')"
+onmouseout="hideTip()">
+<img src="theifsbargain.png">
+</div>
+
+
+<div id="msg" class="node buff available"
+style="left:420px;top:80px;"
+onclick="unlock('msg')"
+onmouseover="tip(event,'NIGGER!','Initial contact established.')"
+onmouseout="hideTip()">
+<img src="ngr.png">
+</div>
+
+
+<div id="user" class="node buff available"
+style="left:820px;top:80px;"
+onclick="unlock('user')"
+onmouseover="tip(event,'Ray logged on!','Familiar presence reduces social resistance.')"
+onmouseout="hideTip()">
+<img src="username.png">
+</div>
+
+
+
+
+
+<!-- ROW 2 -->
+
+<div id="voice" class="node locked"
+style="left:100px;top:250px;"
+onclick="tier2('voice')"
+onmouseover="tip(event,'Healthstones','Sustains emotional stamina over extended sessions.')"
+onmouseout="hideTip()">
+<img src="healthstone.png">
+</div>
+
+
+<div id="soft" class="node locked"
+style="left:250px;top:250px;"
+onclick="tier2('soft')"
+onmouseover="tip(event,'Lock Portal','Creates a stable return location.')"
+onmouseout="hideTip()">
+<img src="ritualofsummoning.png">
+</div>
+
+
+<div id="patch" class="node locked"
+style="left:550px;top:250px;"
+onclick="tier2('patch')"
+onmouseover='tip(event,"Don&#39;t Stand in Fire","Avoidable damage reduced.")'
+onmouseout="hideTip()">
+<img src="fire.png">
+</div>
+
+
+<div id="quest" class="node locked"
+style="left:700px;top:250px;"
+onclick="tier2('quest')"
+onmouseover="tip(event,'Trade Chat Spam','Optional activities increase happiness.')"
+onmouseout="hideTip()">
+<img src="tradechat.png">
+</div>
+
+
+<div id="idle" class="node locked"
+style="left:1000px;top:250px;"
+onclick="tier2('idle')"
+onmouseover="tip(event,'/flirt','Idle state generates attraction over time.')"
+onmouseout="hideTip()">
+<img src="flirt.png">
+</div>
+
+
+<div id="signal" class="node locked"
+style="left:1150px;top:250px;"
+onclick="tier2('signal')"
+onmouseover="tip(event,'Dicks out for Harambe','DICKS OUT FOR HARAMBE')"
+onmouseout="hideTip()">
+<img src="harambe.png">
+</div>
+
+
+<div id="goodnight" class="node buff locked"
+style="left:190px;top:330px;"
+onclick="unlock('goodnight')"
+onmouseover="tip(event,'Mammoth Dick','Ending the day together grants rest bonus.')"
+onmouseout="hideTip()">
+<img src="mammoth.png">
+</div>
+
+
+<div id="croissant" class="node buff locked"
+style="left:1080px;top:330px;"
+onclick="unlock('croissant')"
+onmouseover="tip(event,'Blueberry Caramel Cheesecake Croissant','OMNOMNOM')"
+onmouseout="hideTip()">
+<img src="croissant.png">
+</div>
+
+
+
+<!-- ROW 3 -->
+
+<div id="protect" class="node locked"
+style="left:200px;top:450px;"
+onclick="tier3('protect')"
+onmouseover="tip(event,'Bubble Hearth','Incoming stress partially absorbed.')"
+onmouseout="hideTip()">
+<img src="bubble.png">
+</div>
+
+
+<div id="story" class="node locked"
+style="left:450px;top:450px;"
+onclick="tier3('story')"
+onmouseover="tip(event,'Lore Boner','Shared history increases empathy.')"
+onmouseout="hideTip()">
+<img src="lore.png">
+</div>
+
+
+<div id="aura" class="node locked"
+style="left:700px;top:450px;"
+onclick="tier3('aura')"
+onmouseover="tip(event,'Brez!','Revives morale during difficult encounters.')"
+onmouseout="hideTip()">
+<img src="brez.png">
+</div>
+
+
+<div id="reach" class="node locked"
+style="left:950px;top:450px;"
+onclick="tier3('reach')"
+onmouseover="tip(event,'Life Grip','Distance penalties reduced.')"
+onmouseout="hideTip()">
+<img src="grip.png">
+</div>
+
+
+<div id="gentle" class="node buff locked"
+style="left:260px;top:550px;"
+onclick="unlock('gentle')"
+onmouseover="tip(event,'Tree Dance','No rush. No pressure.<br>Stability increased.')"
+onmouseout="hideTip()">
+<img src="treedance.png">
+</div>
+
+
+<div id="unscripted" class="node buff locked"
+style="left:960px;top:550px;"
+onclick="unlock('unscripted')"
+onmouseover='tip(event,"Thunderfury","Did someone say<br>Thunderfury, Blessed Blade of the Windseeker?")'
+onmouseout="hideTip()">
+<img src="thunderfury.png">
+</div>
+
+
+
+<!-- FINAL -->
+
+<div id="home" class="node locked"
+style="left:300px;top:700px;"
+onclick="finalTier('home')"
+onmouseover="tip(event,'Home is Where the Hearthstone is','Establishes permanent comfort zone.')"
+onmouseout="hideTip()">
+<img src="hearthstone.png">
+</div>
+
+
+<div id="legend" class="node locked"
+style="left:700px;top:700px;"
+onclick="finalTier('legend')"
+onmouseover='tip(event,"I&#39;ve Got 9999 Problems but a Bone-White Raptor Ain&#39;t One","Legendary bond achieved.")'
+onmouseout="hideTip()">
+<img src="raptor.png">
+</div>
+
+
+<div id="party" class="node locked"
+style="left:1100px;top:700px;"
+onclick="finalTier('party')"
+onmouseover="tip(event,'Gem Socket','Permanent slot unlocked.')"
+onmouseout="hideTip()">
+<img src="gem.png">
+</div>
+
+
+<div id="horizon" class="node buff locked"
+style="left:300px;top:820px;"
+onclick="unlock('horizon')"
+onmouseover="tip(event,'Heathstoned','Drugs!')"
+onmouseout="hideTip()">
+<img src="hearthstoned.png">
+</div>
+
+
+<div id="future" class="node buff locked"
+style="left:700px;top:820px;"
+onclick="unlock('future')"
+onmouseover="tip(event,'Bonestorm','Bonestorm')"
+onmouseout="hideTip()">
+<img src="bonestorm.png">
+</div>
+
+
+</div>
+
+
+<div id="tooltip" class="tooltip"></div>
+
+
+<script>
+
+function tip(e,title,desc){
+let box=document.getElementById("tooltip");
+box.innerHTML="<div class='title'>"+title+"</div><div class='desc'>"+desc+"</div>";
+box.style.display="block";
+box.style.left=e.pageX+10+"px";
+box.style.top=e.pageY+10+"px";
+}
+
+function hideTip(){
+document.getElementById("tooltip").style.display="none";
+}
+
+function unlock(id){
+let n=document.getElementById(id);
+n.classList.remove("locked");
+n.classList.add("unlocked");
+}
+
+function makeAvailable(id){
+let n=document.getElementById(id);
+n.classList.remove("locked");
+n.classList.add("available");
+}
+
+function starter(id){
+
+unlock(id);
+
+document.getElementById("d1").classList.add("active");
+
+makeAvailable("voice");
+makeAvailable("soft");
+makeAvailable("patch");
+makeAvailable("quest");
+makeAvailable("idle");
+makeAvailable("signal");
+
+makeAvailable("goodnight");
+makeAvailable("croissant");
+
+}
+
+function tier2(id){
+
+unlock(id);
+
+document.getElementById("d2").classList.add("active");
+
+makeAvailable("protect");
+makeAvailable("story");
+makeAvailable("aura");
+makeAvailable("reach");
+
+makeAvailable("gentle");
+makeAvailable("unscripted");
+
+}
+
+function tier3(id){
+
+unlock(id);
+
+document.getElementById("d3").classList.add("active");
+
+makeAvailable("home");
+makeAvailable("legend");
+makeAvailable("party");
+
+makeAvailable("future");
+makeAvailable("horizon");
+
+}
+
+function finalTier(id){
+unlock(id);
+}
+
+</script>
+
+</body>
+</html>
